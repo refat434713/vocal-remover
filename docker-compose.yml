@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  vocal-remover-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vocal_remover_backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - uploads_data:/app/uploads
+    restart: always
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+
+volumes:
+  uploads_data:
